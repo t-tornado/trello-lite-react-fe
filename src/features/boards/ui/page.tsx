@@ -29,7 +29,7 @@ export const BoardsPage = () => {
 
   return (
     <Fragment>
-      <main className='max-w-7xl mx-auto px-6 py-8'>
+      <div className='min-w-[1240px] h-full mx-auto py-8'>
         <div className='flex items-center justify-between mb-8'>
           <div>
             <h2 className='text-2xl font-semibold text-slate-900 mb-1'>
@@ -100,7 +100,7 @@ export const BoardsPage = () => {
             </div>
           </div>
         </div>
-      </main>
+      </div>
       <CreateBoard
         isOpen={openNewBoardModal}
         onClose={onCloseNewBoardModal}

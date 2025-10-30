@@ -7,11 +7,6 @@ export const AuthPage = () => {
   const { userState } = useAppAuth()[0];
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (userState.user) {
-      navigate("/boards");
-    }
-  }, [userState.user]);
   const { login, isLoading } = useAuth();
   const [email, setEmail] = useState("");
 
@@ -24,16 +19,26 @@ export const AuthPage = () => {
     setEmail(e.target.value);
   };
 
+  useEffect(() => {
+    if (userState.user) {
+      navigate("/boards");
+    }
+  }, [userState.user]);
+
   return (
-    <div className='flex-1 flex items-center justify-center p-4'>
-      <div className='w-full max-w-md bg-white rounded-2xl shadow-xl'>
+    <div className='min-h-screen relative flex items-center justify-center p-4 bg-neutral-50 text-neutral-900'>
+      <div
+        aria-hidden
+        className='pointer-events-none absolute inset-0 bg-[radial-gradient(1200px_600px_at_50%_-100px,rgba(0,0,0,0.06),transparent)]'
+      />
+      <div className='relative w-full max-w-md rounded-2xl border border-neutral-200/80 bg-white/85 shadow-lg backdrop-blur-sm'>
         <div className='px-6 pt-8 pb-6 space-y-4 text-center'>
           <div className='flex justify-center'>
-            <div className='w-14 h-14 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg'>
+            <div className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#4f46e5]/70 bg-white text-neutral-900 shadow-sm'>
               <svg
-                className='w-8 h-8 text-white'
+                className='w-5 h-5'
                 fill='none'
-                stroke='currentColor'
+                stroke='#4f46e5'
                 viewBox='0 0 24 24'
               >
                 <path
@@ -46,20 +51,20 @@ export const AuthPage = () => {
             </div>
           </div>
           <div>
-            <h1 className='text-3xl font-semibold text-slate-900'>
-              Trello Lite
+            <h1 className='text-xl font-semibold text-[#4f46e5] tracking-tight'>
+              Sign in
             </h1>
-            <p className='mt-2 text-slate-600'>
-              Enter your email to get started
+            <p className='mt-1 text-sm text-neutral-500'>
+              Continue to your offline task board.
             </p>
           </div>
         </div>
         <div className='px-6 pb-8'>
           <form id='loginForm' className='space-y-5'>
-            <div className='space-y-2'>
+            <div className='space-y-2 text-left'>
               <label
                 htmlFor='email'
-                className='block text-sm font-medium text-slate-900'
+                className='block text-sm font-medium text-neutral-900'
               >
                 Email address
               </label>
@@ -68,20 +73,24 @@ export const AuthPage = () => {
                 value={email}
                 id='email'
                 type='email'
-                placeholder='you@company.com'
+                placeholder='you@example.com'
                 required
-                className='w-full h-11 px-3 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all'
+                className='w-full h-11 px-3 py-2 bg-white border border-neutral-200 rounded-lg text-sm outline-none transition focus:border-neutral-300 focus:ring-2 focus:ring-neutral-200'
               />
             </div>
 
             <Button
               onClick={handleSubmit}
               type='submit'
-              className='w-full h-11 flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors shadow-md hover:shadow-lg'
+              className='w-full h-11 flex items-center justify-center rounded-lg bg-[#4f46e5] hover:bg-[#4f46e5]/80 text-white text-sm font-medium transition shadow-sm'
               isLoading={isLoading}
             >
               Get Started
             </Button>
+
+            <p className='text-center text-xs text-neutral-500'>
+              Works fully offline. Your data stays on this device.
+            </p>
           </form>
         </div>
       </div>

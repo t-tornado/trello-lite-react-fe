@@ -1,4 +1,4 @@
-import { ChevronLeftIcon, FilePenLineIcon } from "lucide-react";
+import { ChevronLeftIcon, FilePenLineIcon, Kanban } from "lucide-react";
 import { BoardSummary } from "../../../boards/types";
 
 interface BoardHeaderProps {
@@ -23,9 +23,11 @@ export const BoardHeader = ({ onBack, board, onEdit }: BoardHeaderProps) => {
             <div className='h-6 w-px bg-slate-300'></div>
             <div className='flex items-center gap-3'>
               <div
-                className='w-10 h-10 bg-blue-500 rounded-lg'
+                className='w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center'
                 style={{ backgroundColor: board.color }}
-              ></div>
+              >
+                <Kanban className='w-4 h-4 text-white' />
+              </div>
               <div>
                 <h1 className='text-xl font-semibold text-slate-900'>
                   {board.name}

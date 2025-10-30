@@ -12,7 +12,6 @@ import { useAppStateActions } from "../../../app/hooks/useAppStateActions";
 export const useAuth = () => {
   const { setUserState } = useAppStateActions();
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const navigate = useNavigate();
 
@@ -33,7 +32,6 @@ export const useAuth = () => {
       }, 1000);
     } catch (error) {
       logger.error("login hook", { error }, "Error AuthHook");
-      setError(error as string);
       showErrorToast("Login failed");
     } finally {
       setIsLoading(false);
