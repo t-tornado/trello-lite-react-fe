@@ -1,10 +1,20 @@
-export const BoardHeader = () => {
+import { BoardSummary } from "../../../boards/types";
+
+interface BoardHeaderProps {
+  onBack: () => void;
+  board: BoardSummary;
+}
+
+export const BoardHeader = ({ onBack, board }: BoardHeaderProps) => {
   return (
     <header className='bg-white/80 mx-auto max-w-7xl backdrop-blur-sm border-b border-slate-200 sticky top-0 z-40'>
       <div className='px-6 py-4'>
         <div className='flex items-center justify-between mb-4'>
           <div className='flex items-center gap-4'>
-            <button className='px-3 py-1.5 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors text-sm font-medium text-slate-700 flex items-center gap-2'>
+            <button
+              onClick={onBack}
+              className='px-3 py-1.5 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors text-sm font-medium text-slate-700 flex items-center gap-2'
+            >
               <svg
                 className='w-4 h-4'
                 fill='none'
@@ -22,14 +32,15 @@ export const BoardHeader = () => {
             </button>
             <div className='h-6 w-px bg-slate-300'></div>
             <div className='flex items-center gap-3'>
-              <div className='w-10 h-10 bg-blue-500 rounded-lg'></div>
+              <div
+                className='w-10 h-10 bg-blue-500 rounded-lg'
+                style={{ backgroundColor: board.color }}
+              ></div>
               <div>
                 <h1 className='text-xl font-semibold text-slate-900'>
-                  Website Redesign
+                  {board.name}
                 </h1>
-                <p className='text-sm text-slate-600'>
-                  Q4 2025 marketing website overhaul
-                </p>
+                <p className='text-sm text-slate-600'>{board.description}</p>
               </div>
             </div>
             <button className='p-1 hover:bg-slate-100 rounded transition-colors'>
@@ -58,22 +69,6 @@ export const BoardHeader = () => {
                 ></path>
               </svg>
               Refresh
-            </button>
-            <button className='px-3 py-1.5 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors text-sm font-medium text-slate-700 flex items-center gap-2'>
-              <svg
-                className='w-4 h-4'
-                fill='none'
-                stroke='currentColor'
-                viewBox='0 0 24 24'
-              >
-                <path
-                  stroke-linecap='round'
-                  stroke-linejoin='round'
-                  stroke-width='2'
-                  d='M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z'
-                ></path>
-              </svg>
-              Share
             </button>
             <button className='p-2 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors'>
               <svg
@@ -113,57 +108,6 @@ export const BoardHeader = () => {
               placeholder='Search tasks...'
               className='w-full pl-10 pr-3 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent'
             />
-          </div>
-          <button className='px-3 py-2 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors text-sm font-medium text-slate-700 flex items-center gap-2'>
-            <svg
-              className='w-4 h-4'
-              fill='none'
-              stroke='currentColor'
-              viewBox='0 0 24 24'
-            >
-              <path
-                stroke-linecap='round'
-                stroke-linejoin='round'
-                stroke-width='2'
-                d='M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z'
-              ></path>
-            </svg>
-            Filters
-          </button>
-          <div className='flex items-center gap-2'>
-            <span className='text-sm text-slate-600'>Team:</span>
-            <div className='flex -space-x-2'>
-              <div className='w-8 h-8 bg-indigo-600 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-medium cursor-pointer hover:z-10 hover:scale-110 transition-transform'>
-                JD
-              </div>
-              <div className='w-8 h-8 bg-purple-600 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-medium cursor-pointer hover:z-10 hover:scale-110 transition-transform'>
-                SM
-              </div>
-              <div className='w-8 h-8 bg-green-600 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-medium cursor-pointer hover:z-10 hover:scale-110 transition-transform'>
-                AK
-              </div>
-              <div className='w-8 h-8 bg-blue-600 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-medium cursor-pointer hover:z-10 hover:scale-110 transition-transform'>
-                RW
-              </div>
-              <div className='w-8 h-8 bg-orange-600 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-medium cursor-pointer hover:z-10 hover:scale-110 transition-transform'>
-                LM
-              </div>
-              <button className='w-8 h-8 rounded-full bg-slate-200 border-2 border-white flex items-center justify-center hover:bg-slate-300 transition-colors'>
-                <svg
-                  className='w-4 h-4 text-slate-600'
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'
-                >
-                  <path
-                    stroke-linecap='round'
-                    stroke-linejoin='round'
-                    stroke-width='2'
-                    d='M12 4v16m8-8H4'
-                  ></path>
-                </svg>
-              </button>
-            </div>
           </div>
         </div>
       </div>

@@ -5,7 +5,4 @@ import { createBoardsService } from "./service";
 
 const dataSource = createLocalDataSource(LocalStorage);
 const boardsRepository = createBoardsRepository(dataSource);
-export const boardsService = createBoardsService(
-  boardsRepository,
-  LocalStorage
-);
+export const boardsService = createBoardsService(boardsRepository);

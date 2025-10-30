@@ -1,10 +1,14 @@
 import { genToken } from "../../../shared/helper-fns/genToken";
 import { StorageType } from "../../../shared/helper-fns/LocalStorage";
-import { BOARDS_KEY, BOARDS_TASKS_KEY } from "../const";
+import { logger } from "../../../shared/logger";
+import { BoardListType } from "../../board/types";
+import { BOARDS_KEY, BOARDS_TASKS_KEY, BOARDS_TASKS_LIST_KEY } from "../const";
 import {
   Board,
   BoardSummary,
+  BoardTaskType,
   CreateBoardPayload,
+  CreateBoardTaskPayload,
   IBoardsDataSource,
   UpdateBoardPayload,
 } from "../types";
@@ -99,10 +103,110 @@ export const createLocalDataSource = (
     }
   };
 
+  const getBoardById = async (id: string) => {
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const boards = storage.getItem(BOARDS_KEY) as unknown as BoardSummary[];
+      const board = boards.find((board) => board.id === id);
+      if (!board) {
+        throw new Error("Board not found");
+      }
+      return board as BoardSummary;
+    } catch (error) {
+      throw new Error("Failed to get board by id");
+    }
+  };
+
+  const getBoardTasksByListType = async (
+    boardId: string,
+    listType: BoardListType
+  ) => {
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const tasks = (storage.getItem(BOARDS_TASKS_LIST_KEY) ??
+        []) as unknown as BoardTaskType[];
+      if (!tasks.length) {
+        return [];
+      }
+      return tasks.filter(
+        (task) => task.status === listType && task.boardId === boardId
+      );
+    } catch (error) {
+      throw new Error("Failed to get board tasks by list type");
+    }
+  };
+
+  const createBoardTask = async (task: CreateBoardTaskPayload) => {
+    try {
+      logger.info("Creating board task", task);
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const tasks =
+        storage.getItem(BOARDS_TASKS_LIST_KEY) ??
+        ([] as unknown as BoardTaskType[]);
+      const newTask = {
+        ...task,
+        id: genToken(),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      const updatedTasks = [...tasks, newTask];
+      storage.setItem(BOARDS_TASKS_LIST_KEY, updatedTasks);
+      logger.info("Board task created", newTask);
+      return newTask;
+    } catch (error) {
+      throw new Error("Failed to create board task");
+    }
+  };
+
+  const deleteBoardTask = async (id: string) => {
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const tasks = storage.getItem(
+        BOARDS_TASKS_LIST_KEY
+      ) as unknown as BoardTaskType[];
+      const updatedTasks = tasks.filter((task) => task.id !== id);
+      storage.setItem(BOARDS_TASKS_LIST_KEY, updatedTasks);
+      return;
+    } catch (error) {
+      throw new Error("Failed to delete board task");
+    }
+  };
+
+  const updateBoardTask = async (task: BoardTaskType) => {
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const tasks = (storage.getItem(BOARDS_TASKS_LIST_KEY) ??
+        []) as unknown as BoardTaskType[];
+      const updatedTasks = tasks.map((t) => (t.id === task.id ? task : t));
+      logger.info("Updating board task", task);
+      storage.setItem(BOARDS_TASKS_LIST_KEY, updatedTasks);
+      return task;
+    } catch (error) {
+      throw new Error("Failed to update board task");
+    }
+  };
+
+  const getBoardTasks = async (boardId: string) => {
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const tasks = (storage.getItem(BOARDS_TASKS_LIST_KEY) ??
+        []) as unknown as BoardTaskType[];
+      return tasks.filter((task) => task.boardId === boardId);
+    } catch (error) {
+      throw new Error("Failed to get board tasks");
+    }
+  };
+
   return {
     getBoards,
     createBoard,
     updateBoard,
     deleteBoard,
+    getBoardById,
+    getBoardTasksByListType,
+    createBoardTask,
+    deleteBoardTask,
+    updateBoardTask,
+    getBoardTasks,
   };
 };
