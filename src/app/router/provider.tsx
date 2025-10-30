@@ -2,7 +2,6 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AppPage } from "../layout/page";
 import { AuthPage } from "../../features/auth/ui/page";
 import { BoardsPage } from "../../features/boards/ui/page";
-import { TeamsPage } from "../../features/teams/ui/page";
 import { BoardPage } from "../../features/board/ui/page";
 import { Entry } from "./Entry";
 import { ProtectedRoute } from "./ProtectedRoute";
@@ -25,7 +24,6 @@ export const RouterProvider = () => {
 
           <Route path='/boards' Component={BoardsPage} />
           <Route path='/boards/:id' Component={BoardPage} />
-          <Route path='/teams' Component={TeamsPage} />
         </Routes>
         <ToastContainer
           position='top-right'

@@ -1,0 +1,2 @@
+export const BOARDS_KEY = "trello-lite-boards";
+export const BOARDS_TASKS_KEY = "trello-lite-boards-tasks";

@@ -5,4 +5,5 @@ export const initialState: AppState = {
     isAuthenticated: false,
     user: null,
   },
+  boards: [],
 };
