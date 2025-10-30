@@ -1,8 +1,10 @@
-import React from "react";
-import UI from "./ui";
+import { RouterProvider } from "./app/router/provider";
+import { StateProvider } from "./app/state/provider";
 
-function App() {
-  return <UI />;
-}
-
-export default App;
+export const App = () => {
+  return (
+    <StateProvider>
+      <RouterProvider />
+    </StateProvider>
+  );
+};

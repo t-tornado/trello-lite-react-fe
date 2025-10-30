@@ -51,7 +51,7 @@ export class WebLogger {
   private static consumer: Consumer | undefined;
   private showMeta: boolean;
   constructor(opts: LoggerOptions = {}) {
-    this.featureFlagKey = opts.featureFlagKey ?? "GistDebugMode";
+    this.featureFlagKey = opts.featureFlagKey ?? "DebugMode";
     this.appName = opts.appName;
     this.showTimestamp = opts.showTimestamp ?? true;
     this.showMeta = opts.showMeta ?? true;
