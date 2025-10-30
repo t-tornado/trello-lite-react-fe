@@ -27,6 +27,7 @@ export interface LogoutResponse {
 
 export interface AuthDataSourceType {
   login: (credentials: LoginCredentials) => Promise<LoginResponse>;
+  logout: () => Promise<void>;
 }
 
 export interface AppUserState {

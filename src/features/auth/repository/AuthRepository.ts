@@ -20,7 +20,7 @@ export const createAuthRepository = (
   };
 
   const logout = async () => {
-    return Promise.resolve();
+    return dataSource.logout();
   };
 
   return {

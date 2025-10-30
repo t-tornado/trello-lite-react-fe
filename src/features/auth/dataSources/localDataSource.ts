@@ -2,6 +2,7 @@ import { genToken } from "../../../shared/helper-fns/genToken";
 import { AUTH_USERS_KEY } from "../consts";
 import { AuthDataSourceType, LoginCredentials, UserType } from "../types";
 import { logger } from "../../../shared/logger";
+import { LocalStorage } from "../../../shared/helper-fns/LocalStorage";
 
 export const localDataSource: AuthDataSourceType = {
   login: async (credentials: LoginCredentials) => {
@@ -46,5 +47,11 @@ export const localDataSource: AuthDataSourceType = {
       token,
       user: user,
     };
+  },
+
+  logout: async () => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    LocalStorage.clear();
+    return Promise.resolve();
   },
 };

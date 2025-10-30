@@ -1,7 +1,18 @@
+import { authService } from "../../features/auth/services";
 import { useAppAuth } from "../hooks/useAppAuth";
+import { useAppStateActions } from "../hooks/useAppStateActions";
 
 export const Header = () => {
   const { userState } = useAppAuth()[0];
+  const { setUserState } = useAppStateActions();
+
+  const handleSignOut = async () => {
+    await authService.logout();
+    setUserState({
+      user: null,
+      isAuthenticated: false,
+    });
+  };
 
   return (
     <header className='bg-white border-b border-slate-200'>
@@ -33,6 +44,12 @@ export const Header = () => {
                 <div className='w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white text-sm font-medium'>
                   {userState.user?.initials}
                 </div>
+              </button>
+              <button
+                onClick={handleSignOut}
+                className='h-8 px-3 rounded-md border border-neutral-200 bg-white text-neutral-800 text-sm hover:bg-neutral-50 transition'
+              >
+                Sign out
               </button>
             </div>
           )}
