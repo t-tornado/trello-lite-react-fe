@@ -1,23 +1,27 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../hooks/useAuth";
 import { Button } from "../../../shared/design/atoms/Button";
-
+import { useNavigate } from "react-router-dom";
+import { useAppAuth } from "../../../app/hooks/useAppAuth";
 export const AuthPage = () => {
+  const { userState } = useAppAuth()[0];
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (userState.user) {
+      navigate("/boards");
+    }
+  }, [userState.user]);
   const { login, isLoading } = useAuth();
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
 
   const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    await login({ email, password });
+    await login({ email });
   };
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setEmail(e.target.value);
-  };
-
-  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPassword(e.target.value);
   };
 
   return (
@@ -46,7 +50,7 @@ export const AuthPage = () => {
               Trello Lite
             </h1>
             <p className='mt-2 text-slate-600'>
-              Sign in to manage your projects and tasks
+              Enter your email to get started
             </p>
           </div>
         </div>
@@ -70,50 +74,15 @@ export const AuthPage = () => {
               />
             </div>
 
-            <div className='space-y-2'>
-              <div className='flex items-center justify-between'>
-                <label
-                  htmlFor='password'
-                  className='block text-sm font-medium text-slate-900'
-                >
-                  Password
-                </label>
-                <button
-                  type='button'
-                  className='text-sm text-indigo-600 hover:text-indigo-700 transition-colors'
-                >
-                  Forgot password?
-                </button>
-              </div>
-              <input
-                onChange={handlePasswordChange}
-                value={password}
-                id='password'
-                type='password'
-                placeholder='Enter your password'
-                required
-                className='w-full h-11 px-3 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all'
-              />
-            </div>
-
             <Button
               onClick={handleSubmit}
               type='submit'
-              className='w-full h-11 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors shadow-md hover:shadow-lg'
+              className='w-full h-11 flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors shadow-md hover:shadow-lg'
               isLoading={isLoading}
             >
-              Sign in
+              Get Started
             </Button>
           </form>
-
-          <div className='mt-6 text-center'>
-            <p className='text-slate-600'>
-              Don't have an account?
-              <button className='text-indigo-600 hover:text-indigo-700 transition-colors font-medium'>
-                Sign up
-              </button>
-            </p>
-          </div>
         </div>
       </div>
     </div>

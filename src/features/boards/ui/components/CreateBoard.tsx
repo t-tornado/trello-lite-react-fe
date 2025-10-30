@@ -5,6 +5,7 @@ import {
   UpdateBoardPayload,
 } from "../../types";
 import { Button } from "../../../../shared/design/atoms/Button";
+import { BOARDS_COLOR_PALLET } from "../../const";
 
 type CreateBoardProps = {
   isOpen: boolean;
@@ -14,16 +15,6 @@ type CreateBoardProps = {
   board?: BoardSummary;
   mode?: "create" | "edit";
 };
-
-const COLORS = [
-  { id: "slate", className: "bg-slate-500" },
-  { id: "blue", className: "bg-blue-500" },
-  { id: "indigo", className: "bg-indigo-500" },
-  { id: "purple", className: "bg-purple-500" },
-  { id: "green", className: "bg-green-500" },
-  { id: "orange", className: "bg-orange-500" },
-  { id: "pink", className: "bg-pink-500" },
-];
 
 export const CreateBoard = ({
   isOpen,
@@ -36,7 +27,7 @@ export const CreateBoard = ({
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [color, setColor] = useState(COLORS[2].id);
+  const [color, setColor] = useState(BOARDS_COLOR_PALLET.slate);
 
   const canSubmit = useMemo(() => {
     return (
@@ -52,7 +43,7 @@ export const CreateBoard = ({
       setTimeout(() => {
         setName("");
         setDescription("");
-        setColor(COLORS[2].id);
+        setColor(BOARDS_COLOR_PALLET.slate);
       }, 150);
     }
   }, [isOpen]);
@@ -72,7 +63,7 @@ export const CreateBoard = ({
     await onSubmit({ name, description, color });
     setName("");
     setDescription("");
-    setColor(COLORS[2].id);
+    setColor(BOARDS_COLOR_PALLET.slate);
   }
 
   function handleBackdropClick(e: React.MouseEvent<HTMLDivElement>) {
@@ -142,7 +133,7 @@ export const CreateBoard = ({
               htmlFor='board-desc'
               className='block text-sm font-medium text-slate-900'
             >
-              Description <span className='text-slate-400'>(optional)</span>
+              Description
             </label>
             <textarea
               id='board-desc'
@@ -159,19 +150,18 @@ export const CreateBoard = ({
               Color
             </span>
             <div className='flex flex-wrap gap-2'>
-              {COLORS.map((c) => (
+              {Object.entries(BOARDS_COLOR_PALLET).map(([key, value]) => (
                 <button
-                  key={c.id}
+                  key={key}
                   type='button'
-                  onClick={() => setColor(c.id)}
-                  aria-label={`Choose ${c.id} color`}
+                  onClick={() => setColor(value)}
+                  aria-label={`Choose ${key} color`}
                   className={`w-8 h-8 rounded-lg ring-offset-2 transition ${
-                    c.className
-                  } ${
-                    color === c.id
+                    color === value
                       ? "ring-2 ring-indigo-600"
                       : "hover:ring-2 hover:ring-slate-300"
                   }`}
+                  style={{ backgroundColor: value }}
                 />
               ))}
             </div>
@@ -193,7 +183,7 @@ export const CreateBoard = ({
               className={`px-4 h-10 rounded-lg text-white text-sm font-medium shadow-md transition ${
                 canSubmit
                   ? "bg-indigo-600 hover:bg-indigo-700"
-                  : "bg-indigo-400 cursor-not-allowed"
+                  : "bg-indigo-400 hover:bg-indigo-500 cursor-not-allowed"
               }`}
             >
               {mode === "create" ? "Create Board" : "Edit Board"}

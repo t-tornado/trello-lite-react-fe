@@ -1,12 +1,16 @@
-import { Navigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAppAuth } from "../hooks/useAppAuth";
+import { useEffect } from "react";
 
 export const Entry = () => {
   const { userState } = useAppAuth()[0];
+  const navigate = useNavigate();
 
-  if (!userState.user) {
-    return <Navigate to='/login' />;
-  }
+  useEffect(() => {
+    if (userState.user) {
+      navigate("/boards");
+    }
+  }, [userState.user]);
 
   return null;
 };

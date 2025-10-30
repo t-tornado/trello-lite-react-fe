@@ -1,12 +1,13 @@
+import { AppUserState } from "../../features/auth/types";
 import { Board } from "../../features/boards/types";
-import { AppAuthState } from "../types";
+import {} from "../types";
 import { useAppStateDispatch } from "./useAppStateDispatch";
 
 export const useAppStateActions = () => {
   const dispatch = useAppStateDispatch();
 
-  const setAuthState = (state: AppAuthState) => {
-    dispatch({ type: "SET_AUTH_STATE", payload: state });
+  const setUserState = (state: AppUserState) => {
+    dispatch({ type: "SET_USER_STATE", payload: state });
   };
 
   const setBoardsState = (boards: Board[]) => {
@@ -14,7 +15,7 @@ export const useAppStateActions = () => {
   };
 
   return {
-    setAuthState,
+    setUserState,
     setBoardsState,
   };
 };

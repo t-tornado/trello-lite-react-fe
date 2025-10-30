@@ -14,6 +14,8 @@ export const StateProvider = ({ children }: { children: React.ReactNode }) => {
     const boards = LocalStorage.getItem(BOARDS_KEY);
     const user = LocalStorage.getItem(AUTH_USER_STORAGE_KEY);
 
+    logger.info("Initial State", { boards, user }, "State Provider");
+
     if (boards) {
       initState.boards = boards;
     }

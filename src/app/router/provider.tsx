@@ -12,7 +12,7 @@ export const RouterProvider = () => {
     <BrowserRouter>
       <AppPage>
         <Routes>
-          <Route path='/login' element={<AuthPage />} />
+          <Route path='/get-started' element={<AuthPage />} />
           <Route
             path='/'
             element={
@@ -22,8 +22,22 @@ export const RouterProvider = () => {
             }
           />
 
-          <Route path='/boards' Component={BoardsPage} />
-          <Route path='/boards/:id' Component={BoardPage} />
+          <Route
+            path='/boards'
+            element={
+              <ProtectedRoute>
+                <BoardsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/boards/:id'
+            element={
+              <ProtectedRoute>
+                <BoardPage />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
         <ToastContainer
           position='top-right'

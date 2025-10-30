@@ -1,6 +1,7 @@
 const getItem = (key: string) => {
   const storage = localStorage;
   const item = storage.getItem(key);
+  console.log("getItem", { key, item }, "LocalStorage");
   return item ? JSON.parse(item) : null;
 };
 

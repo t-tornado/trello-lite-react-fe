@@ -1,13 +1,13 @@
 import { AppUserState } from "../../features/auth/types";
 import { Board } from "../../features/boards/types";
 import { AppState, AppStateAction } from "../types";
-import { SET_AUTH_STATE, SET_BOARDS } from "./actions";
+import { SET_USER_STATE, SET_BOARDS } from "./actions";
 
 export const AppReducer = (
   state: AppState,
   action: AppStateAction
 ): AppState => {
-  if (action.type === SET_AUTH_STATE) {
+  if (action.type === SET_USER_STATE) {
     return {
       ...state,
       userState: action.payload as AppUserState,

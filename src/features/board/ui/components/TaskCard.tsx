@@ -18,6 +18,17 @@ interface TaskCardProps {
 export const TaskCard = ({ task, onDelete, onUpdate }: TaskCardProps) => {
   const [isUpdating, setIsUpdating] = useState(false);
 
+  const formatDueDate = (value?: string) => {
+    if (!value) return "No due date";
+    const d = new Date(value);
+    if (isNaN(d.getTime())) return value;
+    return d.toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  };
+
   const getStatusLabel = (status: string) => {
     switch (status) {
       case "todo":
@@ -179,7 +190,9 @@ export const TaskCard = ({ task, onDelete, onUpdate }: TaskCardProps) => {
               d='M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'
             ></path>
           </svg>
-          <span className='text-xs font-medium'>{task.dueDate}</span>
+          <span className='text-xs font-medium'>
+            {formatDueDate(task.dueDate)}
+          </span>
         </div>
       </div>
     </div>

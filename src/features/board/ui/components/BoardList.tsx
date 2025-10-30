@@ -90,8 +90,8 @@ export const BoardList = ({
               />
             ))
           ) : (
-            <div className='flex items-center justify-center h-full'>
-              <p className='text-slate-600'>No tasks found</p>
+            <div className='flex items-center justify-center min-h-[200px]'>
+              <p className='text-slate-600 text-xs'>No tasks found</p>
             </div>
           )}
         </div>

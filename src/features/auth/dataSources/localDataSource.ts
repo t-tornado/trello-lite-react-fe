@@ -2,7 +2,6 @@ import { genToken } from "../../../shared/helper-fns/genToken";
 import { AUTH_USERS_KEY } from "../consts";
 import { AuthDataSourceType, LoginCredentials, UserType } from "../types";
 import { logger } from "../../../shared/logger";
-import { showErrorToast } from "../../../shared/ui-utils/showToast";
 
 export const localDataSource: AuthDataSourceType = {
   login: async (credentials: LoginCredentials) => {
@@ -25,11 +24,23 @@ export const localDataSource: AuthDataSourceType = {
       { user, credentials },
       "After AuthDataSource"
     );
-    if (!user) {
-      showErrorToast("User not found");
-    }
-
     const token = genToken();
+
+    if (!user) {
+      const newUser: UserType = {
+        id: genToken(),
+        name: credentials.email,
+        email: credentials.email,
+        initials: credentials.email.charAt(0).toUpperCase(),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+
+      return {
+        token,
+        user: newUser,
+      };
+    }
 
     return {
       token,
