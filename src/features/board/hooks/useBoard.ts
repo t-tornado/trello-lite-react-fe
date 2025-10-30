@@ -33,6 +33,10 @@ export const useBoard = () => {
     }
   };
 
+  const updateBoard = async (payload: BoardSummary) => {
+    setBoard({ ...board, ...payload });
+  };
+
   const updateBoardTask = async (task: BoardTaskType) => {
     try {
       logger.info("Updating board task", task, "UseBoard");
@@ -76,5 +80,6 @@ export const useBoard = () => {
     deleteBoardTask,
     updateBoardTask,
     onViewBoards,
+    updateBoard,
   };
 };

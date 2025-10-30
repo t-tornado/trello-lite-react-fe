@@ -73,6 +73,8 @@ export const createLocalDataSource = (
       await new Promise((resolve) => setTimeout(resolve, 2000));
       const boards = storage.getItem(BOARDS_KEY) as unknown as BoardSummary[];
       const boardRef = boards.find((board) => board.id === payload.id);
+      logger.info("Board ref", { boardRef, payload }, "LocalDataSource");
+
       if (!boardRef) {
         throw new Error("Board not found");
       }

@@ -1,12 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CreateBoardPayload } from "../../types";
+import {
+  BoardSummary,
+  CreateBoardPayload,
+  UpdateBoardPayload,
+} from "../../types";
 import { Button } from "../../../../shared/design/atoms/Button";
 
 type CreateBoardProps = {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (payload: CreateBoardPayload) => Promise<void>;
+  onSubmit: (payload: CreateBoardPayload | UpdateBoardPayload) => Promise<void>;
   isLoading: boolean;
+  board?: BoardSummary;
+  mode?: "create" | "edit";
 };
 
 const COLORS = [
@@ -24,6 +30,8 @@ export const CreateBoard = ({
   onClose,
   onSubmit,
   isLoading,
+  board,
+  mode = "create",
 }: CreateBoardProps) => {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const [name, setName] = useState("");
@@ -48,6 +56,15 @@ export const CreateBoard = ({
       }, 150);
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!board) return;
+    if (board) {
+      setName(board.name);
+      setDescription(board.description);
+      setColor(board.color);
+    }
+  }, [board]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -75,7 +92,9 @@ export const CreateBoard = ({
     >
       <div className='w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden'>
         <div className='px-6 py-4 border-b border-slate-200 flex items-center justify-between'>
-          <h3 className='text-lg font-semibold text-slate-900'>Create Board</h3>
+          <h3 className='text-lg font-semibold text-slate-900'>
+            {mode === "create" ? "Create Board" : "Edit Board"}
+          </h3>
           <button
             type='button'
             onClick={onClose}
@@ -177,7 +196,7 @@ export const CreateBoard = ({
                   : "bg-indigo-400 cursor-not-allowed"
               }`}
             >
-              Create Board
+              {mode === "create" ? "Create Board" : "Edit Board"}
             </Button>
           </div>
         </form>
